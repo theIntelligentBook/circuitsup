@@ -1,10 +1,10 @@
 package com.wbillingsley.wren
 
 import com.wbillingsley.veautiful.DiffNode
-import com.wbillingsley.veautiful.html.{<, VHtmlComponent, VHtmlContent, ^}
+import com.wbillingsley.veautiful.html.{<, DHtmlComponent, VHtmlContent, ^}
 import org.scalajs.dom.{Element, Node}
 
-class BinaryShifter(initial:Int, bits:Int = 8, ops:Seq[String]=Seq.empty, signed:Boolean=false, target:Option[Int] = None)(val onUpdate: () => Unit) extends VHtmlComponent {
+class BinaryShifter(initial:Int, bits:Int = 8, ops:Seq[String]=Seq.empty, signed:Boolean=false, target:Option[Int] = None)(val onUpdate: () => Unit) extends DHtmlComponent {
 
   var number:Int = initial
 

@@ -1,12 +1,12 @@
 package com.wbillingsley.wren
 
 import com.wbillingsley.veautiful.DiffNode
-import com.wbillingsley.veautiful.html.{<, VHtmlComponent, ^}
+import com.wbillingsley.veautiful.html.{<, DHtmlComponent, ^}
 import com.wbillingsley.veautiful.logging.Logger
 import org.scalajs.dom
 import org.scalajs.dom.{Element, Node}
 
-case class AnimationPlayer(timeout:Int, initial:Boolean = false)(onTick: Double => Unit) extends VHtmlComponent {
+case class AnimationPlayer(timeout:Int, initial:Boolean = false)(onTick: Double => Unit) extends DHtmlComponent {
 
   private val logger = Logger.getLogger(getClass)
 

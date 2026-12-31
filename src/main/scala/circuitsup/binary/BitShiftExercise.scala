@@ -1,11 +1,11 @@
 package circuitsup.binary
 
 import com.wbillingsley.veautiful.DiffNode
-import com.wbillingsley.veautiful.html.{<, VHtmlComponent, ^}
+import com.wbillingsley.veautiful.html.{<, DHtmlComponent, ^}
 import com.wbillingsley.wren.{Binary, BinaryShifter}
 import org.scalajs.dom.{Element, Node}
 
-class BitShiftExercise(initial:Int, target:Int, ops:Seq[String])(onUpdate: () => Unit) extends VHtmlComponent{
+class BitShiftExercise(initial:Int, target:Int, ops:Seq[String])(onUpdate: () => Unit) extends DHtmlComponent{
   
   val shifter = new BinaryShifter(initial, 8, ops)(move)
 

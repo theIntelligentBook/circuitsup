@@ -39,13 +39,13 @@ object BinaryTopic {
   )
 
   val levels = Seq(
-    Level("Binary Numbers", Seq(
+    Level("Binary Numbers")(Seq(
       CountingInBinary, CountingInHexadecimal,
     )),
-    Level("Adders", Seq(
+    Level("Adders")(Seq(
       HalfAdderBox, FullAdderBox, RippleCarryAdder, TwosComplement
     )),
-    Level("Some other operations", Seq(
+    Level("Some other operations")(Seq(
       BitwiseOps, BitShifts, BitRotations
     ))
   )

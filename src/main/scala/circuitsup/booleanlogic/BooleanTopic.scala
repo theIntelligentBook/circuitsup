@@ -39,19 +39,19 @@ object BooleanTopic {
   )
 
   val levels = Seq(
-    Level(("Boolean Logic"), Seq(
+    Level(("Boolean Logic"))(Seq(
       YouTubeStage("t1hImyElbzk")
     )),
-    Level("And and Or", Seq(
+    Level("And and Or")(Seq(
       AndGateMosfets, AndGateLogic, OrGateMosfets, OrGateLogic
     )),
-    Level("Nand and Nor", Seq(
+    Level("Nand and Nor")(Seq(
       NandGateLogic, NandGateMosfets, NorGateLogic, NorGateMosfets
     )),
-    Level("XOR and XNOR", Seq(
+    Level("XOR and XNOR")(Seq(
       XorGateLogic, XnorGateLogic
     )),
-    Level("Half and Full Adders", Seq(
+    Level("Half and Full Adders")(Seq(
       HalfAdderLogic, FullAdderLogic
     )),
   )
