@@ -1,0 +1,36 @@
+package circuitsup.binary
+
+import com.wbillingsley.veautiful.DiffNode
+import com.wbillingsley.veautiful.html.{<, DHtmlComponent, VHtmlContent}
+import com.wbillingsley.wren.Binary
+import org.scalajs.dom
+import org.scalajs.dom.{Element, Node}
+
+class Clock(f: Int => VHtmlContent, bits:Int = 8, onUpdate: Int => Unit = _ => {}) extends DHtmlComponent {
+
+  var counter:Int = 0
+
+  val tick: () => Unit = { ()=>
+    counter = (counter + 1) % (0x1 << bits)
+    onUpdate(counter)
+    rerender()
+  }
+
+  var timer:Option[Int] = None
+
+  override protected def render = <.p(f(counter))
+
+  override def afterAttach(): Unit = {
+    super.afterAttach()
+    timer = Some(dom.window.setInterval(tick, 500))
+  }
+
+  override def afterDetach(): Unit = {
+    for { t <- timer } {
+      timer = None
+      dom.window.clearTimeout(t)
+    }
+    super.afterDetach()
+  }
+
+}
