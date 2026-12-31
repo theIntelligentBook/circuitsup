@@ -25,11 +25,13 @@ jobs:
         with:
           persist-credentials: false
 
-      # Use Java 17, so String.stripIndent exists
-      - uses: actions/setup-java@v3
+      # GitHub's Ubuntu runners no longer come with sbt installed
+      - uses: actions/setup-java@v6
         with:
-          distribution: 'temurin' # See 'Supported distributions' for available options
-          java-version: '17'
+          distribution: temurin
+          java-version: 25
+          cache: sbt
+      - uses: sbt/setup-sbt@v1
 
       # Runs a single command using the runners shell
       - name: Run a one-line script

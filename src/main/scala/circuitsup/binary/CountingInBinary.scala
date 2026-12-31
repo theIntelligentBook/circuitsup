@@ -5,7 +5,7 @@ import BinaryTopic.nextButton
 import BinaryTopic.onCompletionUpdate
 import circuitsup.Common
 import com.wbillingsley.veautiful.DiffNode
-import com.wbillingsley.veautiful.html.{<, VHtmlComponent, ^}
+import com.wbillingsley.veautiful.html.{<, DHtmlComponent, ^}
 import com.wbillingsley.veautiful.doctacular.Challenge
 import com.wbillingsley.veautiful.doctacular.Challenge.Complete
 import com.wbillingsley.wren.{Binary, BinaryToggle}

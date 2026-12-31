@@ -1,13 +1,13 @@
 package com.wbillingsley.wren
 
 import com.wbillingsley.veautiful.DiffNode
-import com.wbillingsley.veautiful.html.{<, SVG, VHtmlComponent, ^}
+import com.wbillingsley.veautiful.html.{<, SVG, DHtmlComponent, ^}
 import com.wbillingsley.veautiful.logging.Logger
 import org.scalajs.dom.{Element, Node}
 
 import scala.collection.mutable
 
-case class LogicPlot(values:Seq[Value], names:Map[Int, String] = Map.empty, lineHeight:Int = 50, width:Int = 300, seriesLength:Int = 100) extends VHtmlComponent {
+case class LogicPlot(values:Seq[Value], names:Map[Int, String] = Map.empty, lineHeight:Int = 50, width:Int = 300, seriesLength:Int = 100) extends DHtmlComponent {
 
   private val logger = Logger.getLogger(getClass)
 

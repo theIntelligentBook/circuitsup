@@ -1,29 +1,31 @@
 enablePlugins(ScalaJSPlugin)
 
 name := "Circuits Up"
-scalaVersion := "3.1.1"
+
+// Scala 3.9 is the current Long Term Support release line
+scalaVersion := "3.9.0"
 
 // This is an application with a main method
 scalaJSUseMainModuleInitializer := true
 
-resolvers += "jitpack" at "https://jitpack.io"
+// Needed while we depend on a -SNAPSHOT version of Veautiful
+resolvers += Resolver.sonatypeCentralSnapshots
 
-updateOptions := updateOptions.value.withLatestSnapshots(false)
-
-val veautifulVersion = "0.3-M6"
+val veautifulVersion = "0.4.0-SNAPSHOT"
 
 libraryDependencies ++= Seq(
-  "com.wbillingsley" %%% "doctacular" % veautifulVersion,
-	"com.wbillingsley" %%% "scatter" % veautifulVersion,
-  "org.scalatest" %%% "scalatest" % "3.2.9" % "test"
+  "com.wbillingsley" %% "doctacular" % veautifulVersion,
+  "com.wbillingsley" %% "scatter" % veautifulVersion,
+  "org.scalatest" %% "scalatest" % "3.2.19" % Test
 )
 
 
 val deployScript = taskKey[Unit]("Copies the fullOptJS script to deployscripts/")
 
-// Used by Travis-CI to get the script out from the .gitignored target directory
+// Used by GitHub Actions to get the script out from the .gitignored target directory
 // Don't run it locally, or you'll find the script gets loaded twice in index.html!
-deployScript := {
+// It mustn't be cached (sbt 2 caches tasks by default), or the file might not be copied.
+deployScript := Def.uncached {
   val opt = (Compile / fullOptJS).value
   IO.copyFile(opt.data, new java.io.File("deployscripts/compiled.js"))
 }

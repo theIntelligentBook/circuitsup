@@ -1,10 +1,10 @@
 package com.wbillingsley.wren
 
 import com.wbillingsley.veautiful.DiffNode
-import com.wbillingsley.veautiful.html.{<, VHtmlComponent, ^}
+import com.wbillingsley.veautiful.html.{<, DHtmlComponent, ^}
 import org.scalajs.dom.{Element, Node}
 
-class BinaryToggle(val target:Int, initial:Int = 0, bits:Int = 8, divideNibble:Boolean = false, signed:Boolean = false, hex:Boolean = false, showDecimal:Boolean = true, showTarget:Boolean = true)(onUpdate: () => Unit) extends VHtmlComponent {
+class BinaryToggle(val target:Int, initial:Int = 0, bits:Int = 8, divideNibble:Boolean = false, signed:Boolean = false, hex:Boolean = false, showDecimal:Boolean = true, showTarget:Boolean = true)(onUpdate: () => Unit) extends DHtmlComponent {
 
   private var num = initial
 

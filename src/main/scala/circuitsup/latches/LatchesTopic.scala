@@ -39,13 +39,13 @@ object LatchesTopic {
   )
 
   val levels = Seq(
-    Level("Dynamic discipline", Seq(
+    Level("Dynamic discipline")(Seq(
       RippleCarryTiming,
     )),
-    Level("Latches and Flip Flops", Seq(
+    Level("Latches and Flip Flops")(Seq(
       SRLatchLogic, GatedSRLatch, DLatch, DFlipFlop
     )),
-    Level("The Clock", Seq(
+    Level("The Clock")(Seq(
       FlipFlopsAndClocks, RippleCarryClocked
     )),
   )

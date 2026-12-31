@@ -264,7 +264,7 @@ case class ConstraintPropagator(constraints:Seq[Constraint]) {
     for {
       c <- constraints
       v <- c.values
-      (_, Because(_, _)) <- v.content
+      case (_, Because(_, _)) <- v.content
     } {
       v.content = None
     }

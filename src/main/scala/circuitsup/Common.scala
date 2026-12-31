@@ -53,7 +53,10 @@ object Common {
   /** Markdown converter */
   val markdownConverter = new Markup({ (s:String) => js.Dynamic.global.marked.parse(s).asInstanceOf[String] })
 
-  def marked(text: => String) = markdownConverter.Fixed(text)
+  /** Shared, so that two pieces of Markdown with the same text are equal and are not re-parsed on every re-render */
+  private val markupNode = <.div(^.cls := "markup-node")
+
+  def marked(text: => String) = markdownConverter.Fixed(text, markupNode)
 
   /** Circuits Up! Logo */
   def symbol = {
